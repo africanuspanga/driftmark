@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL, services } from "@/lib/site";
+import { landingPages } from "@/lib/landing-pages";
 
 // Update this date whenever page content changes: search engines use lastModified to schedule recrawls.
-const CONTENT_UPDATED = "2026-11-26";
+const CONTENT_UPDATED = "2026-12-22";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -15,6 +16,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${SITE_URL}/whatsapp-chatbot`, lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/school-management-system`, lastModified: CONTENT_UPDATED, changeFrequency: "monthly", priority: 0.8 },
+    ...landingPages.map((p) => ({
+      url: `${SITE_URL}/${p.slug}`,
+      lastModified: p.updated,
+      changeFrequency: "monthly" as const,
+      priority: p.kind === "service" ? 0.9 : 0.8,
+    })),
     {
       url: `${SITE_URL}/exchange-rates`,
       lastModified: new Date().toISOString().slice(0, 10),

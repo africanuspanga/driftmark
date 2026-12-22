@@ -371,11 +371,13 @@ export const homeFaqs: { question: string; answer: string; link?: { href: string
     question: "Where is Driftmark based and who do you work with?",
     answer:
       "Our office is at Dar Village Office Park, Mikocheni, Dar es Salaam. We work with businesses and institutions wherever they are, on-site or remotely.",
+    link: { href: "/ai-agency", label: "Our AI agency work across Africa" },
   },
   {
     question: "How much does an AI automation project cost?",
     answer:
       "It depends on the workflow and the systems involved. We scope and price every project after a short discovery call, and we usually recommend starting with one workflow so you can see results before you expand.",
+    link: { href: "/facts", label: "Services, pricing and company facts" },
   },
   {
     question: "Can AI agents work with the systems we already use?",

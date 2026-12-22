@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
-import { contact, process, SITE_URL } from "@/lib/site";
+import { contact, process, SITE_URL, whatsappLink } from "@/lib/site";
 
 export function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
@@ -67,11 +67,11 @@ export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
 
-export function PrimaryActions({ light = false }: { light?: boolean }) {
+export function PrimaryActions({ light = false, message }: { light?: boolean; message?: string }) {
   return (
     <div className="flex flex-col sm:flex-row gap-4">
       <a
-        href={contact.whatsappHref}
+        href={message ? whatsappLink(message) : contact.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         className={`inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-medium transition-opacity hover:opacity-90 ${
@@ -139,7 +139,7 @@ export function FaqSection({ faqs, title = "Frequently asked questions" }: { faq
   );
 }
 
-export function CtaBand({ title = "Ready to automate your first workflow?" }: { title?: string }) {
+export function CtaBand({ title = "Ready to automate your first workflow?", message }: { title?: string; message?: string }) {
   return (
     <section className="bg-foreground text-background px-6 md:px-12 lg:px-20 py-20 md:py-28">
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
@@ -150,17 +150,19 @@ export function CtaBand({ title = "Ready to automate your first workflow?" }: { 
             Tell us which task takes your team the most time. We reply the same day.
           </p>
         </div>
-        <PrimaryActions light />
+        <PrimaryActions light message={message} />
       </div>
     </section>
   );
 }
 
-export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
+export function TextLink({ href, children, light = false }: { href: string; children: React.ReactNode; light?: boolean }) {
   return (
     <a
       href={href}
-      className="inline-flex items-center gap-2 text-sm font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground transition-colors"
+      className={`inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4 transition-colors ${
+        light ? "text-background hover:text-background/70" : "text-foreground hover:text-muted-foreground"
+      }`}
     >
       {children}
       <ArrowRight className="h-4 w-4" />

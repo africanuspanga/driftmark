@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Menu, Search, X, ArrowUpRight } from "lucide-react";
-import { contact, industries, products, services } from "@/lib/site";
+import { contact, industries, products, services, whatsappLink } from "@/lib/site";
+import { landingLinks } from "@/lib/landing-links";
 
 export const navLinks = [
   { label: "AI Automation", href: "/ai-automation" },
@@ -53,6 +54,12 @@ const searchIndex: SearchItem[] = [
     href: "/#contact",
     keywords: "email phone whatsapp location message talk quote start project",
   },
+  ...landingLinks.map((p) => ({
+    title: p.name,
+    category: p.kind === "service" ? "Service" : p.kind === "guide" ? "Guide" : "Page",
+    href: p.href,
+    keywords: p.keywords,
+  })),
   ...services.map((s) => ({
     title: s.title,
     category: "Service",
@@ -140,10 +147,10 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
   );
 }
 
-export function FloatingWhatsApp() {
+export function FloatingWhatsApp({ message }: { message?: string }) {
   return (
     <a
-      href={contact.whatsappHref}
+      href={message ? whatsappLink(message) : contact.whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"

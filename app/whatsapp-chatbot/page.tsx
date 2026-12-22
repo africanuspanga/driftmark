@@ -64,7 +64,7 @@ const comparison = [
   { label: "Team access", app: "A few linked devices", api: "Many staff in one shared inbox" },
   { label: "Automation", app: "Greeting and away messages, quick replies", api: "Full chatbot logic, orders, bookings and follow-ups" },
   { label: "Connects to your systems", app: "No", api: "Yes: CRM, stock, accounting, your database" },
-  { label: "Cost", app: "Free app", api: "Meta charges for some message types, plus the chatbot build and running costs" },
+  { label: "Cost", app: "Free app", api: "Meta charges per delivered message, plus the chatbot build and running costs" },
 ];
 
 const faqs = [
@@ -86,7 +86,7 @@ const faqs = [
   {
     question: "What does a WhatsApp chatbot cost?",
     answer:
-      "There are two parts: our build and running costs, which we scope after a short discovery call, and Meta's own charges for some WhatsApp message types. We explain both before you start.",
+      "There are two parts: our build and running costs, which we scope after a short discovery call, and Meta's own charge for each delivered message, after 1,000 free service messages a month. Our WhatsApp Business API pricing guide lists the rates by country.",
   },
   {
     question: "Will customers know they are talking to a chatbot?",
@@ -191,6 +191,9 @@ export default function WhatsappChatbotPage() {
         <div className="max-w-7xl mx-auto border-t border-border pt-12 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
           <h2 className="text-2xl md:text-3xl font-light text-foreground">More than a chatbot</h2>
           <div className="flex flex-wrap gap-x-8 gap-y-4">
+            <TextLink href="/whatsapp-business-api-pricing">WhatsApp API pricing</TextLink>
+            <TextLink href="/how-to-automate-whatsapp-messages">How to automate WhatsApp</TextLink>
+            <TextLink href="/ai-customer-service">AI customer service</TextLink>
             <TextLink href="/ai-automation">AI agents &amp; automation</TextLink>
             <TextLink href="/services/data-analytics">Data &amp; Analytics</TextLink>
             <TextLink href="/services/software-engineering">Software Engineering</TextLink>

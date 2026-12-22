@@ -59,6 +59,8 @@ const workflows: { title: string; body: string; href?: string; linkLabel?: strin
   {
     title: "Invoices and receipts",
     body: "Read supplier invoices and receipts, extract the amounts and enter them into your accounting system for approval.",
+    href: "/invoice-automation",
+    linkLabel: "Invoice automation",
   },
   {
     title: "Daily and weekly reports",
@@ -67,6 +69,8 @@ const workflows: { title: string; body: string; href?: string; linkLabel?: strin
   {
     title: "Paper records to AI-ready data",
     body: "With Nivora, turn paper files and forms into structured digital records your team can search and your AI can read.",
+    href: "/document-digitization",
+    linkLabel: "Document digitization",
   },
   {
     title: "Payment and renewal follow-ups",

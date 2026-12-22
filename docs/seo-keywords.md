@@ -56,5 +56,36 @@ the "... tanzania" queries are tiny or have no measurable volume, while the gene
 
 ## Next opportunities
 - A Kiswahili version of the homepage and the AI page.
-- A dedicated page for the WhatsApp Business API chatbot.
-- A page for Atlas targeting "school management system" and "student information management system".
+
+---
+
+# Africa expansion (22 December 2026)
+
+Sources:
+- **Google Keyword Planner:** combined volume for South Africa, Egypt, Nigeria, Algeria, Morocco, Kenya,
+  Ethiopia, Ghana, Angola and DR Congo. All languages, Dec 2025 to Nov 2026. Ranges only.
+- **Google autocomplete:** the same markets (Côte d'Ivoire instead of DR Congo) plus Tanzania, in English.
+  Suggestions were nearly identical in every market, so one strong page per topic beats a page per country.
+
+| Page | Main terms (avg. monthly searches, 10 countries combined) |
+|---|---|
+| `/ai-agency` | ai agency, ai agents (10K – 100K each, +900% YoY), ai automation (1K – 10K), ai automation agency, ai consulting (100 – 1K) |
+| `/ai-customer-service` | conversational ai (1K – 10K), ai customer service (100 – 1K) |
+| `/invoice-automation` | invoice automation, accounts payable automation (10 – 100, high buyer intent) |
+| `/document-digitization` | document management system, ocr software (100 – 1K), document digitization (10 – 100, +900% YoY) |
+| `/mobile-app-development` | mobile app development (10K – 100K), mobile app development company, app development cost (100 – 1K) |
+| `/whatsapp-business-api-pricing` | whatsapp business api (1K – 10K), whatsapp business api pricing (100 – 1K) |
+| `/how-to-automate-whatsapp-messages` | whatsapp automation (100 – 1K), how to automate whatsapp messages (10 – 100) |
+| `/best-workflow-automation-tools` | n8n (10K – 100K), workflow automation, workflow automation tools (100 – 1K), zapier alternatives (10 – 100) |
+| `/manychat-alternatives` | manychat alternatives (100 – 1K, +900% YoY) |
+| `/facts` | brand questions ("what is Driftmark", "how much does Driftmark cost") |
+
+Copy lives in `lib/landing-pages.ts`; header search links are in `lib/landing-links.ts`.
+
+## Keep fresh
+- **Monthly:** recheck vendor prices on the two comparison pages, then change `updated`.
+- **1 January, April, July, October:** Meta may change WhatsApp rates. Recheck the rates and the worked example.
+- **Any time a price or service changes:** update `/facts` the same day.
+
+## Not built yet, with demand
+erp system, crm software (10K – 100K each); ai voice agent, ai receptionist, ai sales agent, ai in banking (100 – 1K each).

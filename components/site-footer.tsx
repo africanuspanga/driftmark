@@ -1,12 +1,13 @@
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { contact, products, services, socials } from "@/lib/site";
+import { landingPages } from "@/lib/landing-pages";
 
 export function SiteFooter() {
   return (
     <footer className="bg-foreground text-background px-6 md:px-12 lg:px-20 py-16 md:py-24">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12">
           <div>
             <Image
               src="/driftmark-logo.png"
@@ -30,6 +31,23 @@ export function SiteFooter() {
             <a href="/whatsapp-chatbot" className="text-sm text-background/80 hover:text-background transition-colors">
               WhatsApp Chatbots
             </a>
+            {landingPages
+              .filter((p) => p.kind === "service")
+              .map((p) => (
+                <a key={p.slug} href={`/${p.slug}`} className="text-sm text-background/80 hover:text-background transition-colors">
+                  {p.name}
+                </a>
+              ))}
+          </div>
+          <div className="flex flex-col gap-3">
+            <h3 className="text-xs font-medium tracking-widest uppercase text-background/40 mb-2">Guides</h3>
+            {landingPages
+              .filter((p) => p.kind !== "service")
+              .map((p) => (
+                <a key={p.slug} href={`/${p.slug}`} className="text-sm text-background/80 hover:text-background transition-colors">
+                  {p.name}
+                </a>
+              ))}
           </div>
           <div className="flex flex-col gap-3">
             <h3 className="text-xs font-medium tracking-widest uppercase text-background/40 mb-2">Software</h3>

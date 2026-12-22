@@ -2,6 +2,8 @@
 // Served at /llms.txt, as Markdown when a request sends `Accept: text/markdown`,
 // and as an Agent Skill under /.well-known/agent-skills/.
 
+import { landingPages } from "./landing-pages";
+
 export const SITE_URL = "https://www.driftmark.co.tz";
 export const RATES_URL = `${SITE_URL}/exchange-rates`;
 
@@ -39,6 +41,10 @@ clients wherever they are, on-site or remotely.
 
 Projects are scoped and priced after a short discovery call. We usually start
 with one workflow so the client sees results before expanding.
+
+## Key pages
+
+${landingPages.map((p) => `- [${p.name}](${SITE_URL}/${p.slug}): ${p.answer}`).join("\n")}
 
 ## Our software
 
